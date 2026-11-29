@@ -4,6 +4,9 @@
  */
 package com.hr.app.model;
 import javax.swing.JPanel;
+import com.hr.app.ui.EnterprisePanel;
+import java.awt.BorderLayout;
+import javax.swing.JTabbedPane;
 
 /**
  *
@@ -17,7 +20,14 @@ public class SystemAdminRole extends Role {
 
     @Override
     public JPanel createWorkArea(UserAccount user) {
-        return buildPlaceholder("System Admin Dashboard", user,
-            "Manage enterprises", "Manage organizations", "Manage admin accounts", "View all work requests");
+        JTabbedPane tabs = new JTabbedPane();
+        tabs.addTab("Overview", buildPlaceholder("System Admin Dashboard", user,
+                "Manage enterprises", "Manage organizations",
+                "Manage admin accounts", "View all work requests"));
+        tabs.addTab("Enterprises", new EnterprisePanel());
+
+        JPanel wrapper = new JPanel(new BorderLayout());
+        wrapper.add(tabs, BorderLayout.CENTER);
+        return wrapper;
     }
 }
