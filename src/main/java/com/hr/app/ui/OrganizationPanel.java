@@ -65,15 +65,18 @@ public class OrganizationPanel extends JPanel {
         clearForm();
     }
 
-    private JPanel buildFormPanel() {
-        JPanel form = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 8));
-        form.add(new JLabel("Name:"));
-        form.add(nameField);
-        form.add(new JLabel("Type:"));
-        form.add(typeBox);
-        form.add(new JLabel("Enterprise:"));
-        form.add(enterpriseBox);
+        private JPanel buildFormPanel() {
+        // Row 1: input fields
+        JPanel row1 = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
+        row1.add(new JLabel("Name:"));
+        row1.add(nameField);
+        row1.add(new JLabel("Type:"));
+        row1.add(typeBox);
+        row1.add(new JLabel("Enterprise:"));
+        row1.add(enterpriseBox);
 
+        // Row 2: buttons
+        JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
         JButton addBtn = new JButton("Add");
         JButton updateBtn = new JButton("Update");
         JButton deleteBtn = new JButton("Delete");
@@ -84,10 +87,14 @@ public class OrganizationPanel extends JPanel {
         deleteBtn.addActionListener(e -> onDelete());
         clearBtn.addActionListener(e -> clearForm());
 
-        form.add(addBtn);
-        form.add(updateBtn);
-        form.add(deleteBtn);
-        form.add(clearBtn);
+        row2.add(addBtn);
+        row2.add(updateBtn);
+        row2.add(deleteBtn);
+        row2.add(clearBtn);
+
+        JPanel form = new JPanel(new GridLayout(2, 1));
+        form.add(row1);
+        form.add(row2);
         return form;
     }
 
