@@ -6,13 +6,13 @@ package com.hr.app.model;
 
 import com.hr.app.ui.EmployeePanel;
 import com.hr.app.ui.EnterprisePanel;
+import com.hr.app.ui.JobPositionPanel;
 import com.hr.app.ui.OrganizationPanel;
 import com.hr.app.ui.UserAccountPanel;
 
 import java.awt.BorderLayout;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
-
 /**
  *
  * @author celia_hwt
@@ -34,11 +34,13 @@ public class SystemAdminRole extends Role {
         OrganizationPanel organizationPanel = new OrganizationPanel();
         UserAccountPanel userPanel = new UserAccountPanel(user.getUsername());
         EmployeePanel employeePanel = new EmployeePanel();
+        JobPositionPanel positionPanel = new JobPositionPanel();
 
         tabs.addTab("Enterprises", enterprisePanel);
         tabs.addTab("Organizations", organizationPanel);
         tabs.addTab("User Accounts", userPanel);
         tabs.addTab("Employees", employeePanel);
+        tabs.addTab("Positions", positionPanel);
 
         // Reload a tab each time it is opened so dropdowns stay current
         tabs.addChangeListener(e -> {
@@ -48,6 +50,8 @@ public class SystemAdminRole extends Role {
                 userPanel.refresh();
             } else if (tabs.getSelectedComponent() == employeePanel) {
                 employeePanel.refresh();
+            } else if (tabs.getSelectedComponent() == positionPanel) {
+                positionPanel.refresh();
             }
         });
 
