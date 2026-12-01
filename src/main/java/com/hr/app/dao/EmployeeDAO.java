@@ -9,6 +9,7 @@ package com.hr.app.dao;
  * @author celia_hwt
  */
 
+
 import com.hr.app.db.DBConnection;
 import com.hr.app.model.Employee;
 
@@ -93,6 +94,19 @@ public class EmployeeDAO {
             try (ResultSet rs = ps.executeQuery()) {
                 rs.next();
                 return rs.getInt(1) > 0;
+            }
+        }
+    }
+
+    // Validation: how many user accounts are linked to this employee?
+    public int countLinkedUsers(int employeeId) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM user_account WHERE employee_id = ?";
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, employeeId);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
             }
         }
     }

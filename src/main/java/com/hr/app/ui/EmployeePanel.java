@@ -9,6 +9,7 @@ package com.hr.app.ui;
  * @author celia_hwt
  */
 
+
 import com.hr.app.dao.DepartmentDAO;
 import com.hr.app.dao.EmployeeDAO;
 import com.hr.app.dao.JobPositionDAO;
@@ -252,6 +253,19 @@ public class EmployeePanel extends JPanel {
         try {
             String error = validateInput(selectedId);
             if (error != null) { showError(error); return; }
+
+            // Warn when terminating an employee who has a login account
+            if ("TERMINATED".equals(statusBox.getSelectedItem())) {
+                int linked = dao.countLinkedUsers(selectedId);
+                if (linked > 0) {
+                    int choice = JOptionPane.showConfirmDialog(this,
+                            "This employee is linked to " + linked + " user account(s).\n"
+                            + "Mark as TERMINATED anyway?",
+                            "Confirm termination", JOptionPane.YES_NO_OPTION);
+                    if (choice != JOptionPane.YES_OPTION) return;
+                }
+            }
+
             dao.update(readForm(selectedId));
             loadTable();
             clearForm();
@@ -263,17 +277,23 @@ public class EmployeePanel extends JPanel {
 
     private void onDelete() {
         if (selectedId == 0) { showError("Select an employee in the table first."); return; }
-        int choice = JOptionPane.showConfirmDialog(this,
-                "Delete this employee?", "Confirm delete", JOptionPane.YES_NO_OPTION);
-        if (choice != JOptionPane.YES_OPTION) return;
         try {
+            int linked = dao.countLinkedUsers(selectedId);
+            if (linked > 0) {
+                showError("Cannot delete: this employee is linked to " + linked
+                        + " user account(s).\nSet the status to TERMINATED and press Update instead.");
+                return;
+            }
+            int choice = JOptionPane.showConfirmDialog(this,
+                    "Delete this employee?", "Confirm delete", JOptionPane.YES_NO_OPTION);
+            if (choice != JOptionPane.YES_OPTION) return;
+
             dao.delete(selectedId);
             loadTable();
             clearForm();
             showInfo("Employee deleted.");
         } catch (SQLIntegrityConstraintViolationException ex) {
-            showError("Cannot delete: this employee is linked to a user account or other records.\n"
-                    + "Set the status to TERMINATED and press Update instead.");
+            showError("Cannot delete: other records still reference this employee.");
         } catch (SQLException ex) {
             showError("Database error: " + ex.getMessage());
         }
