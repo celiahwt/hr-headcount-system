@@ -11,6 +11,7 @@
 
 package com.hr.app.model;
 
+import com.hr.app.ui.DeptEmployeePanel;
 import com.hr.app.ui.WorkRequestPanel;
 
 import java.awt.BorderLayout;
@@ -28,11 +29,14 @@ public class DeptCoordinatorRole extends Role {
                 "Verify department headcount", "Request establishment changes",
                 "Request data corrections", "Track your requests"));
 
+        DeptEmployeePanel deptPanel = new DeptEmployeePanel(user.getUsername());
         WorkRequestPanel requestPanel = new WorkRequestPanel(user.getUsername());
+        tabs.addTab("My Department", deptPanel);
         tabs.addTab("Work Requests", requestPanel);
 
         tabs.addChangeListener(e -> {
-            if (tabs.getSelectedComponent() == requestPanel) requestPanel.refresh();
+            if (tabs.getSelectedComponent() == deptPanel) deptPanel.refresh();
+            else if (tabs.getSelectedComponent() == requestPanel) requestPanel.refresh();
         });
 
         JPanel wrapper = new JPanel(new BorderLayout());
