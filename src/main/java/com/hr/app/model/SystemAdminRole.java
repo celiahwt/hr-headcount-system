@@ -10,6 +10,7 @@ import com.hr.app.ui.JobPositionPanel;
 import com.hr.app.ui.OrganizationPanel;
 import com.hr.app.ui.ReportPanel;
 import com.hr.app.ui.UserAccountPanel;
+import com.hr.app.ui.WorkRequestPanel;
 
 import java.awt.BorderLayout;
 import javax.swing.JPanel;
@@ -37,6 +38,7 @@ public class SystemAdminRole extends Role {
         EmployeePanel employeePanel = new EmployeePanel();
         JobPositionPanel positionPanel = new JobPositionPanel();
         ReportPanel reportPanel = new ReportPanel(user.getUsername());
+        WorkRequestPanel requestPanel = new WorkRequestPanel(user.getUsername());
 
         tabs.addTab("Enterprises", enterprisePanel);
         tabs.addTab("Organizations", organizationPanel);
@@ -44,6 +46,7 @@ public class SystemAdminRole extends Role {
         tabs.addTab("Employees", employeePanel);
         tabs.addTab("Positions", positionPanel);
         tabs.addTab("Reports", reportPanel);
+        tabs.addTab("Work Requests", requestPanel);
 
         // Reload a tab each time it is opened so dropdowns and figures stay current
         tabs.addChangeListener(e -> {
@@ -57,6 +60,8 @@ public class SystemAdminRole extends Role {
                 positionPanel.refresh();
             } else if (tabs.getSelectedComponent() == reportPanel) {
                 reportPanel.refresh();
+            } else if (tabs.getSelectedComponent() == requestPanel) {
+                requestPanel.refresh();
             }
         });
 
