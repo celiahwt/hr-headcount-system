@@ -11,6 +11,8 @@
 
 package com.hr.app.model;
 
+import com.hr.app.ui.EmployeePanel;
+import com.hr.app.ui.ReportPanel;
 import com.hr.app.ui.WorkRequestPanel;
 
 import java.awt.BorderLayout;
@@ -28,11 +30,17 @@ public class HRCoordinatorRole extends Role {
                 "Maintain employee records", "Generate reports",
                 "Verify headcount with departments", "Handle data corrections"));
 
+        EmployeePanel employeePanel = new EmployeePanel();
+        ReportPanel reportPanel = new ReportPanel(user.getUsername());
         WorkRequestPanel requestPanel = new WorkRequestPanel(user.getUsername());
+        tabs.addTab("Employees", employeePanel);
+        tabs.addTab("Reports", reportPanel);
         tabs.addTab("Work Requests", requestPanel);
 
         tabs.addChangeListener(e -> {
-            if (tabs.getSelectedComponent() == requestPanel) requestPanel.refresh();
+            if (tabs.getSelectedComponent() == employeePanel) employeePanel.refresh();
+            else if (tabs.getSelectedComponent() == reportPanel) reportPanel.refresh();
+            else if (tabs.getSelectedComponent() == requestPanel) requestPanel.refresh();
         });
 
         JPanel wrapper = new JPanel(new BorderLayout());
