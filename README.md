@@ -1,6 +1,6 @@
 # HR Headcount & Establishment Reporting System
 
-A Java Swing + MySQL desktop application for reporting headcount, establishment and vacancies across two enterprises.
+A Java + MySQL desktop application for reporting headcount, establishment and vacancies across two enterprises.
 
 ## Problem statement
 
