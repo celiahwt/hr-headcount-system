@@ -51,7 +51,7 @@ Report Approval changes the report: sending it makes it PENDING_APPROVAL, comple
 - DAO classes isolate all JDBC code from the screens.
 
 ![Class diagram](docs/class-diagram.png)
-![Use case diagram](docs/use-case-diagram.png)
+![Use case diagram](docs/use-case-diagram.png.png)
 
 ## Tech stack
 
