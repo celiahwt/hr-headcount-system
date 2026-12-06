@@ -8,37 +8,38 @@
  * @author celia_hwt
  */
 
-
 package com.hr.app.model;
 
 import com.hr.app.ui.EmployeePanel;
+import com.hr.app.ui.OverviewPanel;
 import com.hr.app.ui.ReportPanel;
 import com.hr.app.ui.WorkRequestPanel;
-
 import java.awt.BorderLayout;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 public class HRCoordinatorRole extends Role {
+
     @Override
     public String getDisplayName() { return "HR Coordinator"; }
 
     @Override
     public JPanel createWorkArea(UserAccount user) {
         JTabbedPane tabs = new JTabbedPane();
-        tabs.addTab("Overview", buildPlaceholder("HR Coordinator Dashboard", user,
-                "Maintain employee records", "Generate reports",
-                "Verify headcount with departments", "Handle data corrections"));
 
+        OverviewPanel overviewPanel = new OverviewPanel(user);
         EmployeePanel employeePanel = new EmployeePanel();
         ReportPanel reportPanel = new ReportPanel(user.getUsername());
         WorkRequestPanel requestPanel = new WorkRequestPanel(user.getUsername());
+
+        tabs.addTab("Overview", overviewPanel);
         tabs.addTab("Employees", employeePanel);
         tabs.addTab("Reports", reportPanel);
         tabs.addTab("Work Requests", requestPanel);
 
         tabs.addChangeListener(e -> {
-            if (tabs.getSelectedComponent() == employeePanel) employeePanel.refresh();
+            if (tabs.getSelectedComponent() == overviewPanel) overviewPanel.refresh();
+            else if (tabs.getSelectedComponent() == employeePanel) employeePanel.refresh();
             else if (tabs.getSelectedComponent() == reportPanel) reportPanel.refresh();
             else if (tabs.getSelectedComponent() == requestPanel) requestPanel.refresh();
         });
