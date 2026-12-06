@@ -51,7 +51,6 @@ public class SystemAdminRole extends Role {
         // Reload a tab each time it is opened so dropdowns and figures stay current
         tabs.addChangeListener(e -> {
             if (tabs.getSelectedComponent() == overviewPanel) overviewPanel.refresh();
-            else if (tabs.getSelectedComponent() == enterprisePanel) enterprisePanel.refresh();
             else if (tabs.getSelectedComponent() == organizationPanel) organizationPanel.refresh();
             else if (tabs.getSelectedComponent() == userPanel) userPanel.refresh();
             else if (tabs.getSelectedComponent() == employeePanel) employeePanel.refresh();
