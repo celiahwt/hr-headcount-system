@@ -79,7 +79,7 @@ Expected sample figures (Reports screen, headcount / establishment / vacancy): H
 
 10 tables: `enterprise`, `organization`, `department`, `job_position`, `employee`, `user_account`, `report`, `report_line`, `work_request`, `audit_log`. Passwords are stored as SHA-256 hashes.
 
-CRUD evidence from MySQL Workbench is in [`docs/db-crud`](docs/db-crud).
+CRUD evidence from MySQL Workbench is in [`docs:db-crud`](docs:db-crud).
 
 ## Screenshots
 
