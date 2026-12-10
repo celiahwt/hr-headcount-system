@@ -83,7 +83,7 @@ CRUD evidence from MySQL Workbench is in [`doc:db-curd`](./doc:db-curd).
 
 ## Screenshots
 
-All application screens are in [`docs/screenshots`](docs/screenshots), named `role-screen.png`.
+All application screens are in [`docs:screeenshots`](./docs:screeenshots), named `role-screen.png`.
 
 ## Validation highlights
 
